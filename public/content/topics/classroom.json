@@ -1,0 +1,141 @@
+{
+  "id": "classroom",
+  "words": [
+    {
+      "id": "book",
+      "ko": "책",
+      "emoji": "📖",
+      "image": null,
+      "audio": "audio/classroom/book.m4a"
+    },
+    {
+      "id": "pencil",
+      "ko": "연필",
+      "emoji": "✏️",
+      "image": null,
+      "audio": "audio/classroom/pencil.m4a"
+    },
+    {
+      "id": "bag",
+      "ko": "가방",
+      "emoji": "🎒",
+      "image": null,
+      "audio": "audio/classroom/bag.m4a"
+    },
+    {
+      "id": "scissors",
+      "ko": "가위",
+      "emoji": "✂️",
+      "image": null,
+      "audio": "audio/classroom/scissors.m4a"
+    },
+    {
+      "id": "chair",
+      "ko": "의자",
+      "emoji": "🪑",
+      "image": null,
+      "audio": "audio/classroom/chair.m4a"
+    },
+    {
+      "id": "school",
+      "ko": "학교",
+      "emoji": "🏫",
+      "image": null,
+      "audio": "audio/classroom/school.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "pencil-teacher",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "✏️",
+      "emoji": "🧒 ✏️ 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "연필 빌려 주세요.",
+          "audio": "audio/classroom/pencil-teacher-1.m4a",
+          "correct": true
+        },
+        {
+          "ko": "연필 빌려줘.",
+          "audio": "audio/classroom/pencil-teacher-2.m4a"
+        },
+        {
+          "ko": "안녕히 가세요.",
+          "audio": "audio/classroom/pencil-teacher-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "pencil-friend",
+      "speaker": "kid1",
+      "listener": "kid2",
+      "bubble": "✏️",
+      "emoji": "🧒 ✏️ 👧",
+      "image": null,
+      "options": [
+        {
+          "ko": "연필 빌려줘.",
+          "audio": "audio/classroom/pencil-friend-1.m4a",
+          "correct": true
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/classroom/pencil-friend-2.m4a"
+        },
+        {
+          "ko": "안녕히 가세요.",
+          "audio": "audio/classroom/pencil-friend-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "bag-teacher",
+      "speaker": "kid2",
+      "listener": "teacher",
+      "bubble": "🎒",
+      "emoji": "👧 🎒 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "제 가방 어디 있어요?",
+          "audio": "audio/classroom/bag-teacher-1.m4a",
+          "correct": true
+        },
+        {
+          "ko": "고마워요.",
+          "audio": "audio/classroom/bag-teacher-2.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/classroom/bag-teacher-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "classroom-teacher",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "🏫",
+      "emoji": "👧 🏫 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "교실이 어디예요?",
+          "audio": "audio/classroom/classroom-teacher-1.m4a",
+          "correct": true
+        },
+        {
+          "ko": "미안해요.",
+          "audio": "audio/classroom/classroom-teacher-2.m4a"
+        },
+        {
+          "ko": "안녕히 가세요.",
+          "audio": "audio/classroom/classroom-teacher-3.m4a"
+        }
+      ]
+    }
+  ]
+}

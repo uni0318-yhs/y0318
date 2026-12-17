@@ -1,0 +1,198 @@
+{
+  "id": "answer",
+  "kind": "phrase",
+  "words": [
+    {
+      "id": "yes-formal",
+      "ko": "네.",
+      "emoji": "🙋",
+      "image": null,
+      "meaning": {
+        "en": "Yes. (to a teacher or grown-up)",
+        "vi": "Vâng ạ. (với thầy cô, người lớn)",
+        "ar": "نعم. (للمعلم أو الكبار)",
+        "zh-Hans": "是的。（对老师和大人说）",
+        "zh-Hant": "是的。（對老師和大人說）"
+      },
+      "audio": "audio/answer/yes-formal.m4a"
+    },
+    {
+      "id": "yes-friend",
+      "ko": "응.",
+      "emoji": "👌",
+      "image": null,
+      "meaning": {
+        "en": "Yeah. (to a friend)",
+        "vi": "Ừ. (với bạn bè)",
+        "ar": "أجل. (للصديق)",
+        "zh-Hans": "嗯。（对朋友说）",
+        "zh-Hant": "嗯。（對朋友說）"
+      },
+      "audio": "audio/answer/yes-friend.m4a"
+    },
+    {
+      "id": "no",
+      "ko": "아니요.",
+      "emoji": "❌",
+      "image": null,
+      "meaning": {
+        "en": "No.",
+        "vi": "Không ạ.",
+        "ar": "لا.",
+        "zh-Hans": "不是。",
+        "zh-Hant": "不是。"
+      },
+      "audio": "audio/answer/no.m4a"
+    },
+    {
+      "id": "dont-know",
+      "ko": "몰라요.",
+      "emoji": "🤷",
+      "image": null,
+      "meaning": {
+        "en": "I don't know.",
+        "vi": "Em không biết.",
+        "ar": "لا أعرف.",
+        "zh-Hans": "我不知道。",
+        "zh-Hant": "我不知道。"
+      },
+      "audio": "audio/answer/dont-know.m4a"
+    },
+    {
+      "id": "say-again",
+      "ko": "다시 말해 주세요.",
+      "emoji": "🔁",
+      "image": null,
+      "meaning": {
+        "en": "Please say it again.",
+        "vi": "Nói lại giúp em với ạ.",
+        "ar": "أعِد من فضلك.",
+        "zh-Hans": "请再说一遍。",
+        "zh-Hant": "請再說一遍。"
+      },
+      "audio": "audio/answer/say-again.m4a"
+    },
+    {
+      "id": "slowly",
+      "ko": "천천히 말해 주세요.",
+      "emoji": "🐢",
+      "image": null,
+      "meaning": {
+        "en": "Please speak slowly.",
+        "vi": "Nói chậm giúp em với ạ.",
+        "ar": "تكلّم ببطء من فضلك.",
+        "zh-Hans": "请说慢一点。",
+        "zh-Hant": "請說慢一點。"
+      },
+      "audio": "audio/answer/slowly.m4a"
+    },
+    {
+      "id": "understand",
+      "ko": "알겠어요.",
+      "emoji": "💡",
+      "image": null,
+      "meaning": {
+        "en": "I understand. / OK.",
+        "vi": "Em hiểu rồi ạ.",
+        "ar": "فهمت.",
+        "zh-Hans": "我明白了。",
+        "zh-Hant": "我明白了。"
+      },
+      "audio": "audio/answer/understand.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "ready-teacher",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🙋",
+      "emoji": "🧒 🙋 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "네.",
+          "correct": true,
+          "audio": "audio/answer/ready-teacher-1.m4a"
+        },
+        {
+          "ko": "응.",
+          "audio": "audio/answer/ready-teacher-2.m4a"
+        },
+        {
+          "ko": "미안해요.",
+          "audio": "audio/answer/ready-teacher-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "play-friend",
+      "speaker": "kid2",
+      "listener": "kid1",
+      "bubble": "⚽",
+      "emoji": "👧 ⚽ 🧒",
+      "image": null,
+      "options": [
+        {
+          "ko": "응!",
+          "correct": true,
+          "audio": "audio/answer/play-friend-1.m4a"
+        },
+        {
+          "ko": "네.",
+          "audio": "audio/answer/play-friend-2.m4a"
+        },
+        {
+          "ko": "아파요.",
+          "audio": "audio/answer/play-friend-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "noisy-class",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "👂",
+      "emoji": "👧 👂 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "다시 말해 주세요.",
+          "correct": true,
+          "audio": "audio/answer/noisy-class-1.m4a"
+        },
+        {
+          "ko": "알겠어요.",
+          "audio": "audio/answer/noisy-class-2.m4a"
+        },
+        {
+          "ko": "안녕!",
+          "audio": "audio/answer/noisy-class-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "dont-know-answer",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🤔",
+      "emoji": "🧒 🤔 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "몰라요.",
+          "correct": true,
+          "audio": "audio/answer/dont-know-answer-1.m4a"
+        },
+        {
+          "ko": "응.",
+          "audio": "audio/answer/dont-know-answer-2.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/answer/dont-know-answer-3.m4a"
+        }
+      ]
+    }
+  ]
+}

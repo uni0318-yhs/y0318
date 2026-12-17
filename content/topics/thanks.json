@@ -1,0 +1,184 @@
+{
+  "id": "thanks",
+  "kind": "phrase",
+  "words": [
+    {
+      "id": "thanks-formal",
+      "ko": "감사합니다.",
+      "emoji": "🙏",
+      "image": null,
+      "meaning": {
+        "en": "Thank you. (to a teacher or grown-up)",
+        "vi": "Em cảm ơn ạ. (với thầy cô, người lớn)",
+        "ar": "شكرًا. (للمعلم أو الكبار)",
+        "zh-Hans": "谢谢您。（对老师和大人说）",
+        "zh-Hant": "謝謝您。（對老師和大人說）"
+      },
+      "audio": "audio/thanks/thanks-formal.m4a"
+    },
+    {
+      "id": "thanks-friend",
+      "ko": "고마워.",
+      "emoji": "💝",
+      "image": null,
+      "meaning": {
+        "en": "Thanks! (to a friend)",
+        "vi": "Cảm ơn bạn! (với bạn bè)",
+        "ar": "شكرًا! (للصديق)",
+        "zh-Hans": "谢谢！（对朋友说）",
+        "zh-Hant": "謝謝！（對朋友說）"
+      },
+      "audio": "audio/thanks/thanks-friend.m4a"
+    },
+    {
+      "id": "sorry-formal",
+      "ko": "죄송해요.",
+      "emoji": "🙇",
+      "image": null,
+      "meaning": {
+        "en": "I'm sorry. (to a teacher or grown-up)",
+        "vi": "Em xin lỗi ạ. (với thầy cô, người lớn)",
+        "ar": "أنا آسف. (للمعلم أو الكبار)",
+        "zh-Hans": "对不起。（对老师和大人说）",
+        "zh-Hant": "對不起。（對老師和大人說）"
+      },
+      "audio": "audio/thanks/sorry-formal.m4a"
+    },
+    {
+      "id": "sorry-friend",
+      "ko": "미안해.",
+      "emoji": "😢",
+      "image": null,
+      "meaning": {
+        "en": "Sorry. (to a friend)",
+        "vi": "Xin lỗi bạn. (với bạn bè)",
+        "ar": "آسف. (للصديق)",
+        "zh-Hans": "抱歉。（对朋友说）",
+        "zh-Hant": "抱歉。（對朋友說）"
+      },
+      "audio": "audio/thanks/sorry-friend.m4a"
+    },
+    {
+      "id": "its-okay",
+      "ko": "괜찮아.",
+      "emoji": "🙆",
+      "image": null,
+      "meaning": {
+        "en": "It's okay.",
+        "vi": "Không sao đâu.",
+        "ar": "لا بأس.",
+        "zh-Hans": "没关系。",
+        "zh-Hant": "沒關係。"
+      },
+      "audio": "audio/thanks/its-okay.m4a"
+    },
+    {
+      "id": "ill-help",
+      "ko": "내가 도와줄게.",
+      "emoji": "🤝",
+      "image": null,
+      "meaning": {
+        "en": "I'll help you.",
+        "vi": "Mình giúp bạn nhé.",
+        "ar": "سأساعدك.",
+        "zh-Hans": "我来帮你。",
+        "zh-Hant": "我來幫你。"
+      },
+      "audio": "audio/thanks/ill-help.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "pencil-from-teacher",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "✏️",
+      "emoji": "🧒 ✏️ 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "감사합니다.",
+          "correct": true,
+          "audio": "audio/thanks/pencil-from-teacher-1.m4a"
+        },
+        {
+          "ko": "고마워.",
+          "audio": "audio/thanks/pencil-from-teacher-2.m4a"
+        },
+        {
+          "ko": "미안해.",
+          "audio": "audio/thanks/pencil-from-teacher-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "stepped-on-foot",
+      "speaker": "kid2",
+      "listener": "kid1",
+      "bubble": "👟",
+      "emoji": "👧 👟 🧒",
+      "image": null,
+      "options": [
+        {
+          "ko": "미안해.",
+          "correct": true,
+          "audio": "audio/thanks/stepped-on-foot-1.m4a"
+        },
+        {
+          "ko": "고마워.",
+          "audio": "audio/thanks/stepped-on-foot-2.m4a"
+        },
+        {
+          "ko": "안녕히 계세요.",
+          "audio": "audio/thanks/stepped-on-foot-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "late-for-class",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "⏰",
+      "emoji": "👧 ⏰ 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "죄송해요.",
+          "correct": true,
+          "audio": "audio/thanks/late-for-class-1.m4a"
+        },
+        {
+          "ko": "미안해.",
+          "audio": "audio/thanks/late-for-class-2.m4a"
+        },
+        {
+          "ko": "감사합니다.",
+          "audio": "audio/thanks/late-for-class-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "friend-says-sorry",
+      "speaker": "kid1",
+      "listener": "kid3",
+      "bubble": "🙆",
+      "emoji": "🧒 🙆 👧",
+      "image": null,
+      "options": [
+        {
+          "ko": "괜찮아.",
+          "correct": true,
+          "audio": "audio/thanks/friend-says-sorry-1.m4a"
+        },
+        {
+          "ko": "죄송해요.",
+          "audio": "audio/thanks/friend-says-sorry-2.m4a"
+        },
+        {
+          "ko": "도와주세요!",
+          "audio": "audio/thanks/friend-says-sorry-3.m4a"
+        }
+      ]
+    }
+  ]
+}

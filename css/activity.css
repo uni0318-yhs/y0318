@@ -1,0 +1,274 @@
+/* 활동 화면 (① 단어 익히기 ② 듣고 고르기 ③ 알맞은 말 고르기, 완료)
+   첫 화면(css/home.css)과 같은 하늘·구름·언덕, 둥근 흰 카드 모양으로 맞춥니다.
+   화면 구조와 동작은 js/app.js 그대로이고, 여기서는 .wl-act 안의 모양만 바꿉니다. */
+
+.wl-act { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--sky-3); }
+
+/* ---------- 위쪽: 로고 + 단계 + 처음으로 ---------- */
+.act-nav { gap: 12px; }
+.wl-steps { display: flex; align-items: center; gap: 6px; margin-inline: auto; }
+.wl-step {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: #eef5fb;
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--soft);
+  transition: background 0.2s;
+}
+.wl-step + .wl-step::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: 100%;
+  top: 50%;
+  width: 6px;
+  border-top: 3px dotted #b9cde0;
+}
+.wl-step-num {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  font-family: var(--font-round);
+  font-size: 17px;
+  color: var(--blue);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+}
+.wl-step.done { background: #dcf3e8; color: var(--teal); }
+.wl-step.done .wl-step-num { background: var(--green); color: #fff; }
+.wl-step.on { background: var(--yellow); color: #4a3300; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12); }
+.wl-step.on .wl-step-num { color: #c47f00; }
+.wl-step:not(.on):hover { background: #e0eefa; }
+.act-home { margin-inline-start: 0; }
+
+/* ---------- 하늘 배경 ---------- */
+.act-sky {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: -30px;
+  padding: 30px 0 120px;
+  background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 100%);
+}
+.act-cloud { top: var(--y); opacity: 0.85; }
+.act-hills { position: absolute; inset-inline: 0; bottom: 0; height: 150px; z-index: -1; }
+
+.wl-act .activity { position: relative; z-index: 1; gap: 20px; padding: 26px clamp(14px, 4vw, 40px) 20px; }
+
+/* ---------- 안내: 주제 이름표 + 아이 + 말풍선 ---------- */
+.act-intro { gap: 12px; }
+.act-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 15px;
+  color: var(--deep);
+  box-shadow: 0 3px 10px rgba(31, 95, 174, 0.12);
+}
+.act-chip .emoji { font-size: 18px; }
+.act-chip small { font-weight: 700; font-size: 13px; color: var(--soft); }
+.act-chip.yellow { border: 2px solid #ffd457; }
+.act-chip.blue { border: 2px solid #9fcaf2; }
+.act-chip.orange { border: 2px solid #ffb38a; }
+
+.wl-act .guide { gap: 10px; }
+.wl-act .guide-img { filter: drop-shadow(0 6px 6px rgba(40, 90, 140, 0.18)); }
+.wl-act .bubble {
+  border: none;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.wl-act .bubble::before { border: none; background: #fff; }
+.wl-act .bubble h1 { font-family: var(--font-round); font-size: clamp(24px, 4vw, 34px); color: var(--blue); }
+.wl-act .bubble-hint { font-weight: 700; color: var(--soft); }
+.wl-act .bubble-hint.cheer { color: var(--green); }
+
+/* ---------- 카드 (단어 카드, 상황 장면) ---------- */
+.wl-act .word-card,
+.wl-act .scene {
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.wl-act .word-card { width: min(100%, 400px); transition: transform 0.2s; }
+.wl-act .word-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+.wl-act .wc-top {
+  padding: 10px 16px;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--soft);
+}
+.wl-act .wc-top > :first-child {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #e3f3ff;
+  color: var(--blue);
+}
+.wl-act .wc-art {
+  margin: 0 12px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #fff4c4, #ffe08a);
+}
+.wl-act .word { font-size: clamp(56px, 11vw, 80px); color: var(--deep); }
+
+/* 상황 장면: 교실 하늘 + 바닥 */
+.wl-act .scene { width: min(100%, 540px); }
+.wl-act .scene-stage {
+  margin: 0 12px 12px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #e3f3ff 0%, #f6fbff 68%, #c9ecb8 68%, #a9dd96 100%);
+}
+.wl-act .scene-art { margin: 0 12px 12px; border-radius: 20px; background: linear-gradient(160deg, #ffe4ec, #ffbfd3); }
+.wl-act .speech { border: none; box-shadow: 0 4px 12px rgba(31, 95, 174, 0.18); }
+.wl-act .speech::after { border: none; }
+.wl-act .speech .q { font-family: var(--font-round); color: var(--orange, #ff8a4c); }
+.wl-act .talk-arrow { color: var(--blue); }
+
+/* ---------- 진행 점 ---------- */
+.wl-act .dot { width: 12px; height: 12px; border: none; background: rgba(255, 255, 255, 0.9); box-shadow: inset 0 0 0 2px #b9cde0; }
+.wl-act .dot.on { background: var(--yellow); box-shadow: none; }
+.wl-act .dot.done { background: var(--green); box-shadow: none; }
+
+/* ---------- 둥근 버튼 ---------- */
+.wl-act .circle-btn {
+  border: none;
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 5px 0 rgba(31, 95, 174, 0.18), 0 8px 18px rgba(31, 95, 174, 0.12);
+}
+.wl-act .circle-btn:not(:disabled):hover { background: #fff; transform: translateY(-2px); }
+.wl-act .circle-btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(31, 95, 174, 0.18); }
+.wl-act .circle-btn:disabled { opacity: 0.35; }
+.wl-act .circle-btn.primary,
+.wl-act .circle-btn.primary:hover { background: var(--yellow); color: #4a3300; }
+.wl-act .circle-btn.listen,
+.wl-act .circle-btn.listen:hover { background: #3f86d6; color: #fff; box-shadow: 0 5px 0 #2b65a8, 0 10px 22px rgba(31, 95, 174, 0.25); }
+.wl-act .pager { margin-top: 4px; }
+.wl-act .sound-help { color: var(--soft); font-weight: 700; }
+
+/* ---------- ② 그림 고르기 ---------- */
+.wl-act .choices { width: min(100%, 680px); }
+.wl-act .choice {
+  border: 4px solid #fff;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #ffffff, #eef6ff);
+  box-shadow: var(--shadow);
+}
+.wl-act .choice:nth-child(2) { background: linear-gradient(160deg, #ffffff, #fff4dc); }
+.wl-act .choice:nth-child(3) { background: linear-gradient(160deg, #ffffff, #e8f8ef); }
+.wl-act .choice:not(:disabled):hover { transform: translateY(-5px) rotate(-1deg); }
+.wl-act .reveal .outline-btn {
+  min-height: 44px;
+  border: 2px solid #9ad9cc;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--teal);
+  font-weight: 800;
+}
+.wl-act .reveal .outline-btn:hover { background: #f0fbf8; color: var(--teal); }
+.wl-act .reveal-word { color: var(--blue); }
+.wl-act .feedback-ko { color: var(--green); }
+
+/* ---------- ③ 알맞은 말 고르기 ---------- */
+.wl-act .options { gap: 14px; width: min(100%, 580px); }
+.wl-act .option { gap: 10px; }
+.wl-act .opt-listen {
+  width: 64px;
+  min-height: 64px;
+  border: none;
+  border-radius: 50%;
+  align-self: center;
+  background: #3f86d6;
+  box-shadow: 0 4px 0 #2b65a8;
+}
+.wl-act .opt-text {
+  min-height: 68px;
+  padding: 12px 22px;
+  border: 3px solid #fff;
+  border-radius: 22px;
+  background: #fff;
+  font-size: clamp(22px, 4.4vw, 28px);
+  color: var(--deep);
+  box-shadow: var(--shadow);
+}
+.wl-act .opt-text:not(:disabled):hover { border-color: var(--yellow); background: #fff; }
+
+/* 맞힘·틀림 */
+.wl-act .right { background: #dcf3e8 !important; outline: none; border-color: var(--green) !important; box-shadow: 0 0 0 5px rgba(47, 166, 126, 0.3), var(--shadow); }
+.wl-act .wrong { opacity: 0.4; }
+
+/* ---------- 완료 ---------- */
+.wl-act .done-panel {
+  position: relative;
+  gap: 16px;
+  padding: 34px 24px 30px;
+  border: none;
+  border-radius: 34px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.wl-act .done-panel::before,
+.wl-act .done-panel::after { content: '✦'; position: absolute; top: 26px; font-size: 30px; color: var(--yellow); }
+.wl-act .done-panel::before { inset-inline-start: 28px; }
+.wl-act .done-panel::after { inset-inline-end: 28px; }
+.wl-act .stamp.big { color: #e0533f; }
+.wl-act .done-title { font-family: var(--font-round); color: var(--teal); }
+.wl-act .good-btn {
+  border: none;
+  background: #e3f3ff;
+  color: var(--blue);
+  box-shadow: 0 4px 0 rgba(31, 95, 174, 0.15);
+}
+.wl-act .solid-btn {
+  min-height: 56px;
+  border: none;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-family: var(--font-round);
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.12);
+}
+.wl-act .solid-btn.alt { background: var(--yellow); color: #4a3300; }
+
+/* 소리 나는 중 표시 */
+.wl-act ~ .now-playing, .now-playing { border-radius: 999px; }
+
+/* ---------- 화면 크기별 ---------- */
+@media (max-width: 900px) {
+  .wl-step:not(.on) .wl-step-name { display: none; }
+  .wl-step:not(.on) { padding: 4px; }
+}
+@media (max-width: 560px) {
+  .act-nav .wl-logo-text { display: none; }
+  .act-home-text { display: none; }
+  .act-nav .act-home { width: 42px; padding: 0; }
+  .wl-step { font-size: 13px; gap: 6px; padding-inline-end: 12px; }
+  .wl-step-num { width: 28px; height: 28px; font-size: 15px; }
+  .act-cloud { display: none; }
+  .act-cloud:first-child { display: block; }
+  .wl-act .guide-img { height: 110px; }
+  .wl-act .bubble { margin-bottom: 20px; padding: 10px 14px 12px; }
+  .act-chip small { display: none; }
+}
+
+/* 문장 카드: 글자가 길면 작게, 아래에 학생 언어 뜻 */
+.wl-act .word.long { padding-inline: 14px; font-size: clamp(34px, 7.5vw, 50px); line-height: 1.25; word-break: keep-all; }
+.wl-act .word-meaning { margin: -8px 16px 18px; padding: 8px 14px; border-radius: 14px; background: #f3f8ff; font-size: 17px; font-weight: 700; line-height: 1.5; color: var(--soft); text-align: center; }
+.wl-act .reveal-word, .wl-act .feedback-ko { word-break: keep-all; }

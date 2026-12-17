@@ -1,0 +1,198 @@
+{
+  "id": "urgent",
+  "kind": "phrase",
+  "words": [
+    {
+      "id": "toilet",
+      "ko": "화장실 가고 싶어요.",
+      "emoji": "🚻",
+      "image": null,
+      "meaning": {
+        "en": "I want to go to the bathroom.",
+        "vi": "Em muốn đi vệ sinh.",
+        "ar": "أريد أن أذهب إلى الحمّام.",
+        "zh-Hans": "我想去厕所。",
+        "zh-Hant": "我想去廁所。"
+      },
+      "audio": "audio/urgent/toilet.m4a"
+    },
+    {
+      "id": "sick",
+      "ko": "아파요.",
+      "emoji": "🤒",
+      "image": null,
+      "meaning": {
+        "en": "I feel sick. / It hurts.",
+        "vi": "Em bị đau. / Em thấy mệt.",
+        "ar": "أنا مريض. / أشعر بألم.",
+        "zh-Hans": "我不舒服。/ 我很痛。",
+        "zh-Hant": "我不舒服。/ 我很痛。"
+      },
+      "audio": "audio/urgent/sick.m4a"
+    },
+    {
+      "id": "hurt",
+      "ko": "다쳤어요.",
+      "emoji": "🩹",
+      "image": null,
+      "meaning": {
+        "en": "I got hurt.",
+        "vi": "Em bị thương.",
+        "ar": "لقد أُصِبتُ.",
+        "zh-Hans": "我受伤了。",
+        "zh-Hant": "我受傷了。"
+      },
+      "audio": "audio/urgent/hurt.m4a"
+    },
+    {
+      "id": "nurse",
+      "ko": "보건실 가고 싶어요.",
+      "emoji": "🏥",
+      "image": null,
+      "meaning": {
+        "en": "I want to go to the school nurse's room.",
+        "vi": "Em muốn xuống phòng y tế.",
+        "ar": "أريد أن أذهب إلى غرفة الممرضة في المدرسة.",
+        "zh-Hans": "我想去医务室。",
+        "zh-Hant": "我想去保健室。"
+      },
+      "audio": "audio/urgent/nurse.m4a"
+    },
+    {
+      "id": "help",
+      "ko": "도와주세요!",
+      "emoji": "🆘",
+      "image": null,
+      "meaning": {
+        "en": "Please help me!",
+        "vi": "Giúp em với ạ!",
+        "ar": "ساعدني من فضلك!",
+        "zh-Hans": "请帮帮我！",
+        "zh-Hant": "請幫幫我！"
+      },
+      "audio": "audio/urgent/help.m4a"
+    },
+    {
+      "id": "water",
+      "ko": "물 마시고 싶어요.",
+      "emoji": "💧",
+      "image": null,
+      "meaning": {
+        "en": "I want to drink water.",
+        "vi": "Em muốn uống nước.",
+        "ar": "أريد أن أشرب ماءً.",
+        "zh-Hans": "我想喝水。",
+        "zh-Hant": "我想喝水。"
+      },
+      "audio": "audio/urgent/water.m4a"
+    },
+    {
+      "id": "call-home",
+      "ko": "집에 전화하고 싶어요.",
+      "emoji": "📞",
+      "image": null,
+      "meaning": {
+        "en": "I want to call home.",
+        "vi": "Em muốn gọi điện về nhà.",
+        "ar": "أريد أن أتصل بالبيت.",
+        "zh-Hans": "我想给家里打电话。",
+        "zh-Hant": "我想打電話回家。"
+      },
+      "audio": "audio/urgent/call-home.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "class-toilet",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🚻",
+      "emoji": "🧒 🚻 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "화장실 가고 싶어요.",
+          "correct": true,
+          "audio": "audio/urgent/class-toilet-1.m4a"
+        },
+        {
+          "ko": "물 마시고 싶어요.",
+          "audio": "audio/urgent/class-toilet-2.m4a"
+        },
+        {
+          "ko": "안녕히 계세요.",
+          "audio": "audio/urgent/class-toilet-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "fell-down",
+      "speaker": "kid2",
+      "listener": "teacher",
+      "bubble": "🩹",
+      "emoji": "👧 🩹 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "다쳤어요.",
+          "correct": true,
+          "audio": "audio/urgent/fell-down-1.m4a"
+        },
+        {
+          "ko": "고마워요.",
+          "audio": "audio/urgent/fell-down-2.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/urgent/fell-down-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "fever",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "🤒",
+      "emoji": "👧 🤒 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "아파요.",
+          "correct": true,
+          "audio": "audio/urgent/fever-1.m4a"
+        },
+        {
+          "ko": "만나서 반가워요.",
+          "audio": "audio/urgent/fever-2.m4a"
+        },
+        {
+          "ko": "안녕!",
+          "audio": "audio/urgent/fever-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "friend-fell",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🆘",
+      "emoji": "🧒 🆘 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "도와주세요!",
+          "correct": true,
+          "audio": "audio/urgent/friend-fell-1.m4a"
+        },
+        {
+          "ko": "미안해요.",
+          "audio": "audio/urgent/friend-fell-2.m4a"
+        },
+        {
+          "ko": "안녕하세요.",
+          "audio": "audio/urgent/friend-fell-3.m4a"
+        }
+      ]
+    }
+  ]
+}

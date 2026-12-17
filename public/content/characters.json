@@ -1,0 +1,6 @@
+[
+  { "id": "kid1",    "image": "images/characters/kid-blue-hoodie.webp", "role": "child" },
+  { "id": "kid2",    "image": "images/characters/kid-red-dress.webp",   "role": "child" },
+  { "id": "kid3",    "image": "images/characters/kid-overalls.webp",    "role": "child" },
+  { "id": "teacher", "image": "images/characters/teacher.webp",         "role": "adult" }
+]

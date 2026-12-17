@@ -1,0 +1,184 @@
+{
+  "id": "greeting",
+  "kind": "phrase",
+  "words": [
+    {
+      "id": "hello-formal",
+      "ko": "안녕하세요.",
+      "emoji": "🙇",
+      "image": null,
+      "meaning": {
+        "en": "Hello. (to a teacher or grown-up)",
+        "vi": "Xin chào ạ. (với thầy cô, người lớn)",
+        "ar": "مرحبًا. (للمعلم أو الكبار)",
+        "zh-Hans": "您好。（对老师和大人说）",
+        "zh-Hant": "您好。（對老師和大人說）"
+      },
+      "audio": "audio/greeting/hello-formal.m4a"
+    },
+    {
+      "id": "hello-friend",
+      "ko": "안녕!",
+      "emoji": "👋",
+      "image": null,
+      "meaning": {
+        "en": "Hi! (to a friend)",
+        "vi": "Chào bạn! (với bạn bè)",
+        "ar": "أهلًا! (للصديق)",
+        "zh-Hans": "你好！（对朋友说）",
+        "zh-Hant": "你好！（對朋友說）"
+      },
+      "audio": "audio/greeting/hello-friend.m4a"
+    },
+    {
+      "id": "whats-your-name",
+      "ko": "이름이 뭐예요?",
+      "emoji": "❓",
+      "image": null,
+      "meaning": {
+        "en": "What is your name?",
+        "vi": "Bạn tên là gì?",
+        "ar": "ما اسمك؟",
+        "zh-Hans": "你叫什么名字？",
+        "zh-Hant": "你叫什麼名字？"
+      },
+      "audio": "audio/greeting/whats-your-name.m4a"
+    },
+    {
+      "id": "nice-to-meet",
+      "ko": "만나서 반가워요.",
+      "emoji": "🤝",
+      "image": null,
+      "meaning": {
+        "en": "Nice to meet you.",
+        "vi": "Rất vui được gặp bạn.",
+        "ar": "سعيد بلقائك.",
+        "zh-Hans": "很高兴认识你。",
+        "zh-Hant": "很高興認識你。"
+      },
+      "audio": "audio/greeting/nice-to-meet.m4a"
+    },
+    {
+      "id": "grade1",
+      "ko": "저는 1학년이에요.",
+      "emoji": "🎒",
+      "image": null,
+      "meaning": {
+        "en": "I am in first grade.",
+        "vi": "Mình học lớp 1.",
+        "ar": "أنا في الصف الأول.",
+        "zh-Hans": "我是一年级学生。",
+        "zh-Hant": "我是一年級學生。"
+      },
+      "audio": "audio/greeting/grade1.m4a"
+    },
+    {
+      "id": "bye-leaving",
+      "ko": "안녕히 계세요.",
+      "emoji": "🏫",
+      "image": null,
+      "meaning": {
+        "en": "Goodbye. (when you leave and the other person stays)",
+        "vi": "Chào tạm biệt. (khi mình ra về, người kia ở lại)",
+        "ar": "مع السلامة. (عندما تغادر أنت ويبقى الآخر)",
+        "zh-Hans": "再见。（自己离开、对方留下时说）",
+        "zh-Hant": "再見。（自己離開、對方留下時說）"
+      },
+      "audio": "audio/greeting/bye-leaving.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "morning-teacher",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "☀️",
+      "emoji": "🧒 ☀️ 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "안녕하세요.",
+          "correct": true,
+          "audio": "audio/greeting/morning-teacher-1.m4a"
+        },
+        {
+          "ko": "안녕!",
+          "audio": "audio/greeting/morning-teacher-2.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/greeting/morning-teacher-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "morning-friend",
+      "speaker": "kid2",
+      "listener": "kid1",
+      "bubble": "😊",
+      "emoji": "👧 😊 🧒",
+      "image": null,
+      "options": [
+        {
+          "ko": "안녕!",
+          "correct": true,
+          "audio": "audio/greeting/morning-friend-1.m4a"
+        },
+        {
+          "ko": "안녕히 계세요.",
+          "audio": "audio/greeting/morning-friend-2.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/greeting/morning-friend-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "going-home",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "🏠",
+      "emoji": "👧 🏠 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "안녕히 계세요.",
+          "correct": true,
+          "audio": "audio/greeting/going-home-1.m4a"
+        },
+        {
+          "ko": "안녕히 가세요.",
+          "audio": "audio/greeting/going-home-2.m4a"
+        },
+        {
+          "ko": "안녕!",
+          "audio": "audio/greeting/going-home-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "new-friend",
+      "speaker": "kid1",
+      "listener": "kid3",
+      "bubble": "🤝",
+      "emoji": "🧒 🤝 👧",
+      "image": null,
+      "options": [
+        {
+          "ko": "만나서 반가워요.",
+          "correct": true,
+          "audio": "audio/greeting/new-friend-1.m4a"
+        },
+        {
+          "ko": "미안해요.",
+          "audio": "audio/greeting/new-friend-2.m4a"
+        },
+        {
+          "ko": "안녕히 계세요.",
+          "audio": "audio/greeting/new-friend-3.m4a"
+        }
+      ]
+    }
+  ]
+}
