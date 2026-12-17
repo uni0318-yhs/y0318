@@ -860,3 +860,15 @@ img.scene-pic { width: min(80vw, 400px); height: auto; }
 }
 .result-tools .solid-btn, .t-card .row .solid-btn { min-height: 48px; padding: 0 18px; font-size: 16px; }
 .teacher-head .logo { text-decoration: none; color: inherit; }
+
+/* 교사 번역: 무료(claude.ai) / 바로 번역(API) 고르기 */
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.mode-switch button { display: grid; gap: 4px; padding: 14px 16px; border: var(--line); background: var(--card); text-align: start; cursor: pointer; }
+.mode-switch button strong { font-size: 18px; }
+.mode-switch button small { font-size: 13px; color: var(--muted); }
+.mode-switch button[aria-selected='true'] { background: var(--yellow); }
+.mode-switch button[aria-selected='true'] small { color: var(--ink); }
+.key-area h3 { margin: 6px 0 10px; font-size: 16px; }
+.free-steps { margin: 6px 0 0; padding-inline-start: 22px; max-width: 560px; text-align: start; font-size: 15px; line-height: 1.7; }
+@media (max-width: 560px) { .mode-switch { grid-template-columns: 1fr; } }
+.teacher [hidden] { display: none !important; }

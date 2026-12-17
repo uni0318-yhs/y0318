@@ -258,10 +258,27 @@ export function resultView(lang, d, dollars) {
   );
 }
 
+// ---------- 무료 방식: claude.ai 에 붙여넣을 안내 글 ----------
+const CLAUDE_AI_NEW = 'https://claude.ai/new';
+function freePrompt(chosen) {
+  const names = chosen.map((l) => `${l.ko}(${l.name})`).join(', ');
+  const many = chosen.length > 1;
+  return [
+    `첨부한 가정통신문을 ${names}로 번역해 주세요. 받는 사람은 한국어가 서툰 초등학교 학부모님입니다.`,
+    many ? '언어마다 따로 나누어, 아래 형식을 언어별로 반복해 주세요.' : null,
+    '- 맨 위에 "꼭 확인할 내용"(그 언어로)을 3~6줄로 정리해 주세요: 무엇을, 언제까지, 무엇을 준비하거나 내야 하는지.',
+    '- 날짜, 요일, 시간, 장소, 금액, 준비물, 제출 기한, 전화번호는 빠짐없이 정확하게 옮겨 주세요. 내용을 더하거나 빼지 마세요.',
+    "- 쉬운 말로 쓰고, '방과후학교', '현장체험학습'처럼 한국 학교에만 있는 말은 처음 나올 때 괄호 안에 짧은 설명을 붙여 주세요.",
+    '- 본문은 표로 만들어 주세요. 왼쪽 칸은 한국어 원문 문단, 오른쪽 칸은 번역 문단입니다.',
+    `- 마지막에 그 언어로 이 문장을 넣어 주세요: "${DISCLAIMER_KO}"`,
+    '- 번역이 끝나면 한국어로 "선생님께" 항목을 따로 써 주세요: 원문에서 불분명한 곳(요일과 날짜가 안 맞는 곳 등), 번역이 애매한 말, 학생 이름이나 개인 전화번호 같은 개인정보가 보이면 알려 주세요.',
+  ].filter(Boolean).join('\n');
+}
+
 // ---------- 교사 화면 ----------
 export async function teacherScreen() {
   const langs = await fetch('content/notice-languages.json').then((r) => r.json());
-  const state = { file: null, selected: new Set(), busy: false };
+  const state = { file: null, selected: new Set(), busy: false, mode: localStorage.getItem(KEY_STORE) ? 'api' : 'free' };
 
   // 1. API 키
   const keyBox = h('div', {});
@@ -346,6 +363,37 @@ export async function teacherScreen() {
 
   // 4. 번역하기
   const goBtn = h('button', { class: 'solid-btn big-go', disabled: true }, '번역하기');
+  const freeBtn = h('button', { class: 'solid-btn big-go', disabled: true }, '📋 안내 글 복사하고 claude.ai 열기');
+  const freeSteps = h(
+    'ol',
+    { class: 'free-steps' },
+    h('li', {}, '이 버튼을 누르면 번역 안내 글이 복사되고, 새 탭에 claude.ai가 열려요. (무료 계정도 돼요)'),
+    h('li', {}, '채팅창에 안내 글이 이미 들어가 있으면 그대로 두고, 비어 있으면 붙여넣어요 (⌘+V 또는 Ctrl+V).'),
+    h('li', {}, '📎 클립 버튼으로 개인정보를 지운 통신문 PDF를 올리고 보내요.'),
+    h('li', {}, '나온 번역을 복사해 한글·워드에 붙여 인쇄하거나, 알림 앱에 붙여넣어요.')
+  );
+  freeBtn.addEventListener('click', async () => {
+    if (missing().length) return;
+    const prompt = freePrompt(langs.filter((l) => state.selected.has(l.code)));
+    await copyText(prompt);
+    window.open(`${CLAUDE_AI_NEW}?q=${encodeURIComponent(prompt)}`, '_blank', 'noopener');
+    notify('안내 글을 복사했어요. 새 탭의 claude.ai에서 PDF를 올리고 보내 주세요.');
+  });
+
+  const modeApiOnly = []; // API 방식에서만 보이는 것들
+  const modeFreeOnly = [];
+  const modeBtns = h('div', { class: 'mode-switch', role: 'tablist' });
+  const setMode = (m) => {
+    state.mode = m;
+    modeBtns.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
+    modeApiOnly.forEach((n) => (n.hidden = m !== 'api'));
+    modeFreeOnly.forEach((n) => (n.hidden = m !== 'free'));
+    refresh();
+  };
+  modeBtns.append(
+    h('button', { role: 'tab', 'data-mode': 'free', onclick: () => setMode('free') }, h('strong', {}, '무료'), h('small', {}, 'claude.ai에서 번역 · API 키 필요 없음')),
+    h('button', { role: 'tab', 'data-mode': 'api', onclick: () => setMode('api') }, h('strong', {}, '바로 번역'), h('small', {}, 'API 키 사용 · 인쇄용 화면까지 자동'))
+  );
   const status = h('p', { class: 'status', 'aria-live': 'polite' });
   const tabs = h('div', { class: 'tabs', role: 'tablist' });
   const results = h('div', { class: 'results' });
@@ -353,8 +401,8 @@ export async function teacherScreen() {
 
   function missing() {
     const need = [];
-    if (!localStorage.getItem(KEY_STORE)) need.push('API 키');
-    if (!state.file && !pasted.value.trim()) need.push('통신문');
+    if (state.mode === 'api' && !localStorage.getItem(KEY_STORE)) need.push('API 키');
+    if (state.mode === 'api' && !state.file && !pasted.value.trim()) need.push('통신문');
     if (!privacy.checked) need.push('개인정보 확인');
     if (!state.selected.size) need.push('언어');
     return need;
@@ -362,7 +410,9 @@ export async function teacherScreen() {
   function refresh() {
     const need = missing();
     goBtn.disabled = state.busy || need.length > 0;
-    if (!state.busy) status.textContent = need.length ? `남은 준비: ${need.join(', ')}` : '준비 완료! 번역하기를 눌러 주세요.';
+    freeBtn.disabled = need.length > 0;
+    const ready = state.mode === 'api' ? '준비 완료! 번역하기를 눌러 주세요.' : '준비 완료! 아래 버튼을 눌러 주세요.';
+    if (!state.busy) status.textContent = need.length ? `남은 준비: ${need.join(', ')}` : ready;
   }
 
   function addResult(lang, node) {
@@ -418,6 +468,8 @@ export async function teacherScreen() {
     }
   });
 
+  const api = (n) => (modeApiOnly.push(n), n);
+  const free = (n) => (modeFreeOnly.push(n), n);
   drawKey();
   const page = h(
     'div',
@@ -437,27 +489,35 @@ export async function teacherScreen() {
         { class: 'teacher-hero' },
         h('span', { class: 'tag orange' }, '교사 전용'),
         h('h1', {}, '가정통신문을 학부모의 언어로'),
-        h('p', { class: 'hint' }, 'PDF를 올리고 언어를 고르면, 원문과 번역을 나란히 인쇄하거나 메시지로 보낼 글을 만들어 드려요.')
+        h('p', { class: 'hint' }, '언어를 고르면 학부모님께 보낼 번역을 만들어요. API 키가 없어도 claude.ai 무료 계정으로 할 수 있어요.')
       ),
-      h('section', { class: 't-card' }, h('h2', {}, h('span', { class: 'num' }, '1'), 'Claude API 키'), keyBox),
+      h(
+        'section',
+        { class: 't-card' },
+        h('h2', {}, h('span', { class: 'num' }, '1'), '번역 방법'),
+        modeBtns,
+        api(h('div', { class: 'key-area' }, h('h3', {}, 'Claude API 키'), keyBox)),
+        free(h('p', { class: 'help' }, 'claude.ai 무료 계정으로 번역해요. 무료 계정은 하루 사용량에 제한이 있어요. 결과는 claude.ai 화면에 나오고, 인쇄용 화면은 만들어지지 않아요.'))
+      ),
       h(
         'section',
         { class: 't-card' },
         h('h2', {}, h('span', { class: 'num' }, '2'), '가정통신문'),
-        drop,
-        h('details', { class: 'paste-box' }, h('summary', {}, 'PDF가 없으면 글 붙여넣기'), pasted),
+        api(drop),
+        api(h('details', { class: 'paste-box' }, h('summary', {}, 'PDF가 없으면 글 붙여넣기'), pasted)),
+        free(h('p', { class: 'help' }, '📄 통신문 PDF는 claude.ai 채팅창에 직접 올려요. 올리기 전에 학생 이름·전화번호를 지워 주세요.')),
         h(
           'label',
           { class: 'privacy', for: 'privacy' },
           privacy,
-          h('span', {}, h('strong', {}, '학생 이름·전화번호 같은 개인정보가 들어 있지 않아요.'), ' 있다면 지우고 올려 주세요. 통신문 내용은 번역을 위해 Anthropic(Claude)으로 보내지고, 이 앱에는 저장되지 않아요.')
+          h('span', {}, h('strong', {}, '학생 이름·전화번호 같은 개인정보가 들어 있지 않아요.'), ' 있다면 지우고 올려 주세요. 통신문 내용은 번역을 위해 Anthropic(Claude)으로 보내지고, 이 앱에는 저장되지 않아요. 무료 방식에서는 선생님의 claude.ai 대화 기록에 남아요.')
         )
       ),
       h('section', { class: 't-card' }, h('h2', {}, h('span', { class: 'num' }, '3'), '번역할 언어 (여러 개 고를 수 있어요)'), chips),
-      h('section', { class: 't-card go-card' }, goBtn, status),
+      h('section', { class: 't-card go-card' }, api(goBtn), free(freeBtn), status, free(freeSteps)),
       resultSection
     )
   );
-  refresh();
+  setMode(state.mode);
   return page;
 }
