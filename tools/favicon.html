@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- 파비콘 원본(앱 로고와 같은 모양). tools/make_favicon.py 가 512×512로 찍어 여러 크기로 줄입니다.
+     ?bg=1 이면 하늘색 바탕(아이폰 홈 화면용), 없으면 투명 바탕입니다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 512px; height: 512px; overflow: hidden; background: transparent; }
+  body.bg { background: linear-gradient(180deg, #bfe6ff, #e6f6ff); }
+  .mark { position: absolute; inset: 0; }
+  .bg .mark { inset: 40px; }
+  b { position: absolute; display: grid; place-items: center; width: 62%; height: 62%; border-radius: 22%;
+      font: 400 230px/1 'Jua', sans-serif; color: #fff; box-shadow: 0 16px 0 rgba(0,0,0,.12); }
+  .bg b { font-size: 190px; }
+  .a { left: 2%; top: 2%; background: #4a8fd6; transform: rotate(-8deg); }
+  .b { right: 2%; bottom: 5%; background: #ff9f43; transform: rotate(7deg); }
+</style>
+</head>
+<body>
+  <div class="mark"><b class="a">가</b><b class="b">나</b></div>
+  <script>if (location.search.includes('bg=1')) document.body.classList.add('bg');</script>
+</body>
+</html>

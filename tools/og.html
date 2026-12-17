@@ -29,11 +29,11 @@
   .h2 { width: 900px; height: 360px; left: -200px; top: 520px; background: #a6e08f; }
   .text { position: absolute; left: 72px; top: 92px; width: 600px; }
   .logo { display: inline-flex; align-items: center; gap: 14px; font-size: 30px; }
-  .logo b { display: inline-grid; grid-template-columns: 1fr 1fr; width: 58px; height: 58px; border-radius: 16px; overflow: hidden;
-    box-shadow: 0 6px 14px rgba(31,95,174,.2); font-weight: normal; font-size: 24px; color: #fff; }
-  .logo b span { display: grid; place-items: center; }
-  .logo b span:nth-child(1) { background: #3b82d6; } .logo b span:nth-child(2) { background: #ffc93c; color: #23395b; }
-  .logo b span:nth-child(3) { background: #ffc93c; color: #23395b; } .logo b span:nth-child(4) { background: #ff8a65; }
+  .logo b { position: relative; width: 66px; height: 58px; font-weight: normal; }
+  .logo b i { position: absolute; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    font-style: normal; font-size: 25px; color: #fff; box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .logo b .a { left: 0; top: 0; background: #4a8fd6; transform: rotate(-8deg); }
+  .logo b .b { right: 0; bottom: 0; background: #ff9f43; transform: rotate(7deg); }
   h1 { margin-top: 34px; font-size: 92px; line-height: 1.08; font-weight: normal; color: #1f5fae;
     text-shadow: 0 4px 0 #fff, 0 8px 18px rgba(31,95,174,.18); }
   h1 em { font-style: normal; color: #12968a; }
@@ -53,7 +53,7 @@
   <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
   <div class="hill h1"></div><div class="hill h2"></div>
   <div class="text">
-    <div class="logo"><b><span>가</span><span></span><span></span><span>나</span></b>한국어 배우기</div>
+    <div class="logo"><b><i class="a">가</i><i class="b">나</i></b>한국어 배우기</div>
     <h1>안녕! 한국어<br /><em>같이 배워요</em></h1>
     <div class="langs">Learn Korean<i>·</i>Học tiếng Hàn<i>·</i>学韩语<i>·</i><bdi dir="rtl">تعلّم الكورية</bdi></div>
     <div class="pills"><span class="pill y">초등 1학년</span><span class="pill">듣고 · 보고 · 말해요</span></div>

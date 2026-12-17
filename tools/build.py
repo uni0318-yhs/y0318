@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
-INCLUDE = ["index.html", "css", "js", "content", "locales", "audio", "images"]
+INCLUDE = ["index.html", "favicon.ico", "manifest.webmanifest", "css", "js", "content", "locales", "audio", "images"]
 SKIP_DIRS = {"original"}  # images/characters/original
 SKIP_FILES = {".DS_Store"}
 
