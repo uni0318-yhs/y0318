@@ -4,5 +4,5 @@
   {"id": "thanks", "ko": "고마움과 사과", "emoji": "💝", "ready": true, "letter": "고", "color": "orange"},
   {"id": "urgent", "ko": "급한 상황", "emoji": "🆘", "ready": true, "letter": "도", "color": "blue"},
   {"id": "classroom", "ko": "교실 물건과 장소", "emoji": "🎒", "ready": true, "letter": "책", "color": "green"},
-  {"id": "lunch", "ko": "급식과 수업 시간", "emoji": "🍚", "ready": false, "letter": "밥", "color": "stone"}
+  {"id": "lunch", "ko": "급식과 수업 시간", "emoji": "🍚", "ready": true, "letter": "밥", "color": "stone"}
 ]

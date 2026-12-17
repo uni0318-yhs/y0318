@@ -1,0 +1,212 @@
+{
+  "id": "lunch",
+  "kind": "phrase",
+  "words": [
+    {
+      "id": "before-meal",
+      "ko": "잘 먹겠습니다.",
+      "emoji": "🍚",
+      "image": null,
+      "meaning": {
+        "en": "Thank you for the food. (before eating)",
+        "vi": "Em xin phép ăn ạ. (trước khi ăn)",
+        "ar": "شكرًا على الطعام. (قبل الأكل)",
+        "zh-Hans": "我开动了。（吃饭前说）",
+        "zh-Hant": "我開動了。（吃飯前說）"
+      },
+      "audio": "audio/lunch/before-meal.m4a"
+    },
+    {
+      "id": "after-meal",
+      "ko": "잘 먹었습니다.",
+      "emoji": "😋",
+      "image": null,
+      "meaning": {
+        "en": "Thank you, I enjoyed the food. (after eating)",
+        "vi": "Em ăn xong rồi ạ, cảm ơn. (sau khi ăn)",
+        "ar": "شكرًا، كان الطعام لذيذًا. (بعد الأكل)",
+        "zh-Hans": "我吃好了，谢谢。（吃完饭说）",
+        "zh-Hant": "我吃飽了，謝謝。（吃完飯說）"
+      },
+      "audio": "audio/lunch/after-meal.m4a"
+    },
+    {
+      "id": "more-please",
+      "ko": "더 주세요.",
+      "emoji": "➕",
+      "image": null,
+      "meaning": {
+        "en": "More, please.",
+        "vi": "Cho em thêm ạ.",
+        "ar": "المزيد من فضلك.",
+        "zh-Hans": "请再给我一些。",
+        "zh-Hant": "請再給我一些。"
+      },
+      "audio": "audio/lunch/more-please.m4a"
+    },
+    {
+      "id": "little-please",
+      "ko": "조금만 주세요.",
+      "emoji": "🤏",
+      "image": null,
+      "meaning": {
+        "en": "Just a little, please.",
+        "vi": "Cho em ít thôi ạ.",
+        "ar": "قليلًا فقط من فضلك.",
+        "zh-Hans": "请给我一点点。",
+        "zh-Hant": "請給我一點點。"
+      },
+      "audio": "audio/lunch/little-please.m4a"
+    },
+    {
+      "id": "cant-eat",
+      "ko": "이거 못 먹어요.",
+      "emoji": "🙅",
+      "image": null,
+      "meaning": {
+        "en": "I can't eat this.",
+        "vi": "Em không ăn được món này.",
+        "ar": "لا أستطيع أكل هذا.",
+        "zh-Hans": "这个我不能吃。",
+        "zh-Hant": "這個我不能吃。"
+      },
+      "audio": "audio/lunch/cant-eat.m4a"
+    },
+    {
+      "id": "question",
+      "ko": "질문 있어요.",
+      "emoji": "✋",
+      "image": null,
+      "meaning": {
+        "en": "I have a question.",
+        "vi": "Em có câu hỏi ạ.",
+        "ar": "عندي سؤال.",
+        "zh-Hans": "我有问题。",
+        "zh-Hant": "我有問題。"
+      },
+      "audio": "audio/lunch/question.m4a"
+    },
+    {
+      "id": "finished",
+      "ko": "다 했어요.",
+      "emoji": "✅",
+      "image": null,
+      "meaning": {
+        "en": "I'm finished.",
+        "vi": "Em làm xong rồi ạ.",
+        "ar": "انتهيت.",
+        "zh-Hans": "我做完了。",
+        "zh-Hant": "我做完了。"
+      },
+      "audio": "audio/lunch/finished.m4a"
+    },
+    {
+      "id": "what-now",
+      "ko": "지금 뭐 해요?",
+      "emoji": "🧭",
+      "image": null,
+      "meaning": {
+        "en": "What do we do now?",
+        "vi": "Bây giờ mình làm gì ạ?",
+        "ar": "ماذا نفعل الآن؟",
+        "zh-Hans": "现在做什么？",
+        "zh-Hant": "現在做什麼？"
+      },
+      "audio": "audio/lunch/what-now.m4a"
+    }
+  ],
+  "situations": [
+    {
+      "id": "start-lunch",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🍚",
+      "emoji": "🧒 🍚 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "잘 먹겠습니다.",
+          "correct": true,
+          "audio": "audio/lunch/start-lunch-1.m4a"
+        },
+        {
+          "ko": "잘 먹었습니다.",
+          "audio": "audio/lunch/start-lunch-2.m4a"
+        },
+        {
+          "ko": "안녕히 계세요.",
+          "audio": "audio/lunch/start-lunch-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "too-much-rice",
+      "speaker": "kid2",
+      "listener": "teacher",
+      "bubble": "🍛",
+      "emoji": "👧 🍛 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "조금만 주세요.",
+          "correct": true,
+          "audio": "audio/lunch/too-much-rice-1.m4a"
+        },
+        {
+          "ko": "더 주세요.",
+          "audio": "audio/lunch/too-much-rice-2.m4a"
+        },
+        {
+          "ko": "고마워.",
+          "audio": "audio/lunch/too-much-rice-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "has-question",
+      "speaker": "kid3",
+      "listener": "teacher",
+      "bubble": "💭",
+      "emoji": "👧 💭 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "질문 있어요.",
+          "correct": true,
+          "audio": "audio/lunch/has-question-1.m4a"
+        },
+        {
+          "ko": "다 했어요.",
+          "audio": "audio/lunch/has-question-2.m4a"
+        },
+        {
+          "ko": "응.",
+          "audio": "audio/lunch/has-question-3.m4a"
+        }
+      ]
+    },
+    {
+      "id": "coloring-done",
+      "speaker": "kid1",
+      "listener": "teacher",
+      "bubble": "🖍️",
+      "emoji": "🧒 🖍️ 👩‍🏫",
+      "image": null,
+      "options": [
+        {
+          "ko": "다 했어요.",
+          "correct": true,
+          "audio": "audio/lunch/coloring-done-1.m4a"
+        },
+        {
+          "ko": "잘 먹겠습니다.",
+          "audio": "audio/lunch/coloring-done-2.m4a"
+        },
+        {
+          "ko": "몰라요.",
+          "audio": "audio/lunch/coloring-done-3.m4a"
+        }
+      ]
+    }
+  ]
+}
