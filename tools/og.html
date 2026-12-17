@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- 링크 미리보기(오픈그래프) 그림의 원본입니다. tools/make_og.py 가 1200×630 PNG로 찍어 images/og.png 에 저장합니다. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Nunito:wght@800&display=swap" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative; font-family: 'Jua', sans-serif; color: #23395b;
+    background: linear-gradient(180deg, #8fd0ff 0%, #bfe6ff 55%, #e6f6ff 100%);
+  }
+  .sun { position: absolute; top: -90px; right: 300px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, #fff6c8 0%, #ffe58a 45%, rgba(255,229,138,0) 70%); }
+  .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .95; }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: #fff; border-radius: 50%; }
+  .c1 { top: 70px; left: 640px; width: 170px; height: 46px; }
+  .c1::before { width: 80px; height: 80px; top: -40px; left: 28px; }
+  .c1::after { width: 60px; height: 60px; top: -26px; left: 90px; }
+  .c2 { top: 150px; right: 40px; width: 130px; height: 38px; opacity: .8; }
+  .c2::before { width: 62px; height: 62px; top: -30px; left: 22px; }
+  .c2::after { width: 44px; height: 44px; top: -18px; left: 70px; }
+  .c3 { top: 40px; left: 360px; width: 110px; height: 32px; opacity: .7; }
+  .c3::before { width: 52px; height: 52px; top: -26px; left: 18px; }
+  .c3::after { width: 38px; height: 38px; top: -16px; left: 58px; }
+  .hill { position: absolute; border-radius: 50%; }
+  .h1 { width: 1100px; height: 400px; left: 380px; top: 470px; background: #8fd67a; }
+  .h2 { width: 900px; height: 360px; left: -200px; top: 520px; background: #a6e08f; }
+  .text { position: absolute; left: 72px; top: 92px; width: 600px; }
+  .logo { display: inline-flex; align-items: center; gap: 14px; font-size: 30px; }
+  .logo b { display: inline-grid; grid-template-columns: 1fr 1fr; width: 58px; height: 58px; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 6px 14px rgba(31,95,174,.2); font-weight: normal; font-size: 24px; color: #fff; }
+  .logo b span { display: grid; place-items: center; }
+  .logo b span:nth-child(1) { background: #3b82d6; } .logo b span:nth-child(2) { background: #ffc93c; color: #23395b; }
+  .logo b span:nth-child(3) { background: #ffc93c; color: #23395b; } .logo b span:nth-child(4) { background: #ff8a65; }
+  h1 { margin-top: 34px; font-size: 92px; line-height: 1.08; font-weight: normal; color: #1f5fae;
+    text-shadow: 0 4px 0 #fff, 0 8px 18px rgba(31,95,174,.18); }
+  h1 em { font-style: normal; color: #12968a; }
+  .langs { margin-top: 26px; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 25px; color: #3e5878; }
+  .langs { white-space: nowrap; font-size: 23px !important; }
+  .langs i { font-style: normal; margin: 0 8px; color: #8aa3bf; }
+  .pills { margin-top: 26px; display: flex; gap: 12px; }
+  .pill { padding: 10px 22px; border-radius: 999px; background: #fff; font-size: 26px; box-shadow: 0 6px 16px rgba(35,57,91,.12); }
+  .pill.y { background: #ffc93c; }
+  .cast { position: absolute; right: 36px; bottom: 30px; display: flex; align-items: flex-end; }
+  .cast img { height: 330px; margin-left: -18px; filter: drop-shadow(0 10px 10px rgba(35,57,91,.18)); }
+  .cast img.t { height: 395px; margin-left: 6px; }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="hill h1"></div><div class="hill h2"></div>
+  <div class="text">
+    <div class="logo"><b><span>가</span><span></span><span></span><span>나</span></b>한국어 배우기</div>
+    <h1>안녕! 한국어<br /><em>같이 배워요</em></h1>
+    <div class="langs">Learn Korean<i>·</i>Học tiếng Hàn<i>·</i>学韩语<i>·</i><bdi dir="rtl">تعلّم الكورية</bdi></div>
+    <div class="pills"><span class="pill y">초등 1학년</span><span class="pill">듣고 · 보고 · 말해요</span></div>
+  </div>
+  <div class="cast">
+    <img src="../images/characters/kid-blue-hoodie.webp" alt="" />
+    <img src="../images/characters/kid-red-dress.webp" alt="" />
+    <img src="../images/characters/kid-overalls.webp" alt="" />
+    <img class="t" src="../images/characters/teacher.webp" alt="" />
+  </div>
+</body>
+</html>
