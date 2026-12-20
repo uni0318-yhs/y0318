@@ -166,6 +166,7 @@ function sceneStage(c, s) {
 function setLanguage(language) {
   document.documentElement.lang = language ? language.code : 'ko';
   document.documentElement.dir = language ? language.dir : 'ltr';
+  document.title = `${APP_NAME} (시험판)`; // 통신문 화면에서 돌아왔을 때 제목 되돌리기
 }
 
 // ---------- 화면 1·2: 언어 고르기, 홈 (js/home.js) ----------
@@ -455,6 +456,14 @@ function render(node) {
 async function route() {
   stop();
   const [lang, topicId, step] = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+
+  // 학부모용 통신문 (#/n/...): 선생님이 보낸 번역 링크
+  if (lang === 'n' && topicId) {
+    setLanguage(null);
+    currentT = null;
+    const { noticeScreen } = await import('./notice.js');
+    return render(await noticeScreen(topicId));
+  }
 
   // 교사 전용: 가정통신문 번역 (학생 화면에는 메뉴가 없고, #/teacher 주소로만 들어옵니다)
   if (lang === 'teacher') {

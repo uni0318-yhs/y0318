@@ -852,7 +852,7 @@ img.scene-pic { width: min(80vw, 400px); height: auto; }
 @media print {
   @page { size: A4; margin: 14mm; }
   body { background: #fff; }
-  body > *:not(#print-root) { display: none !important; }
+  body:has(#print-root) > *:not(#print-root) { display: none !important; }
   #print-root { display: block; }
   #print-root .sheet { max-width: none; padding: 0; font-size: 12pt; }
   .bilingual tr { break-inside: avoid; }
@@ -876,3 +876,39 @@ img.scene-pic { width: min(80vw, 400px); height: auto; }
 @media (max-width: 760px) { .mode-switch { grid-template-columns: 1fr; } }
 .chip[data-chrome='no'] { opacity: .45; }
 .chip[data-chrome='no'] small::after { content: ' · 크롬 미지원'; }
+
+/* ---------- 학부모용 통신문 화면 (#/n/...) ---------- */
+.nv { max-width: 680px; margin: 0 auto; padding: 18px 16px 48px; background: #fff; color: #1d2733; font-family: 'Nunito', 'Apple SD Gothic Neo', 'Noto Sans', sans-serif; font-size: 18px; line-height: 1.7; }
+.nv-head { padding: 8px 0 14px; border-bottom: 3px solid #1f5fae; }
+.nv-tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #e8f2ff; color: #1f5fae; font-size: 14px; font-weight: 800; }
+.nv-tag-ko { font-weight: 700; opacity: .8; }
+.nv-head h1 { margin: 12px 0 2px; font-size: 26px; line-height: 1.35; color: #14365f; }
+.nv-tools { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; background: rgba(255,255,255,.95); }
+.nv-btn { display: grid; gap: 2px; padding: 8px 14px; border: 2px solid #1f5fae; border-radius: 14px; background: #1f5fae; color: #fff; font: inherit; font-size: 15px; font-weight: 800; text-align: start; cursor: pointer; }
+.nv-btn small { font-size: 12px; font-weight: 700; opacity: .85; }
+.nv-btn[aria-pressed='true'] { background: #fff; color: #1f5fae; }
+.nv-btn.ghost { display: inline-flex; align-items: center; gap: 4px; background: #fff; color: #1f5fae; }
+.nv-points { margin: 16px 0; padding: 14px 16px; border-radius: 16px; background: #fff6d6; border: 2px solid #ffc93c; }
+.nv-points h2 { margin: 0 0 6px; font-size: 19px; }
+.nv-points ul { margin: 0; padding-inline-start: 22px; }
+.nv-points li { margin: 6px 0; font-weight: 700; }
+.nv-tr { margin: 0; white-space: pre-wrap; }
+.nv-ko { display: none; margin: 2px 0 0; color: #6a7685; font-size: 15px; white-space: pre-wrap; }
+.nv.show-ko .nv-ko { display: block; }
+.nv-head .nv-ko { display: block; font-size: 15px; }
+.nv-body { margin-top: 12px; }
+.nv-block { padding: 10px 0; border-bottom: 1px solid #eef1f5; }
+.nv-block.k-heading .nv-tr { font-weight: 800; font-size: 20px; }
+.nv-block.k-list_item { padding-inline-start: 1.2em; }
+.nv-block.k-list_item:not(.has-marker) .nv-tr::before { content: '• '; margin-inline-start: -1.2em; }
+.nv-block.k-list_item.has-marker { padding-inline-start: 0; }
+.nv-foot { margin-top: 22px; padding: 12px 14px; border-radius: 12px; background: #f3f5f8; font-size: 14px; color: #4a5664; }
+.nv-foot .nv-ko { display: block; }
+.nv-error { padding: 40px 20px; text-align: center; }
+[dir='rtl'] .nv-tr, .nv-tr[dir='rtl'] { text-align: right; }
+@media print { .nv-tools { display: none; } .nv { max-width: none; padding: 0; font-size: 12pt; } }
+.parent-link { margin: 0 0 14px; padding: 14px 16px; border: 2px dashed #1f5fae; background: #f2f8ff; }
+.parent-link .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.parent-link .outline-btn { display: inline-flex; align-items: center; margin: 0; text-decoration: none; }
+.parent-link .qr { display: grid; justify-items: start; gap: 4px; margin-top: 10px; }
+.parent-link .qr img { border: 1px solid #ccd; background: #fff; }

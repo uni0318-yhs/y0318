@@ -4,6 +4,10 @@
 // - 번역은 Claude(claude-opus-5-5)가 하고, 결과는 원문과 짝지은 JSON으로 받아 인쇄용 화면을 만듭니다.
 
 import { h } from './app.js';
+import { noticeLink, NOTICE_UI } from './notice-link.js';
+
+const QR_URL = 'https://esm.sh/qrcode@1.5.4';
+const QR_MAX = 1800; // 이보다 긴 링크는 QR 점이 너무 촘촘해져서 휴대폰이 못 읽어요
 
 const SDK_URL = 'https://esm.sh/@anthropic-ai/sdk@1.22.0';
 const MODEL = 'claude-opus-5-5';
@@ -235,6 +239,53 @@ function printSheet(node) {
   window.print();
 }
 
+/** 학부모용 링크: 복사 / 열어 보기 / QR */
+function parentLinkBox(lang, d) {
+  const ui = NOTICE_UI[lang.code] || NOTICE_UI.en;
+  const box = h('div', { class: 'parent-link' }, h('strong', {}, '🔗 학부모용 링크'), h('p', { class: 'help' }, '링크를 만드는 중…'));
+  noticeLink(lang.code, d).then(
+    async (url) => {
+      const message = `📄 ${ui.notice} · 가정통신문\n${d.title}\n${url}`;
+      const qr = h('div', { class: 'qr' });
+      box.replaceChildren(
+        h('strong', {}, '🔗 학부모용 링크'),
+        h(
+          'p',
+          { class: 'help' },
+          `하이클래스·카톡에 붙여넣으면, 학부모님이 휴대폰에서 ${lang.ko}로 된 통신문을 볼 수 있어요. 통신문 내용은 링크 안에 담겨 있어서 링크를 받은 사람은 누구나 볼 수 있어요. ("선생님께" 메모는 들어가지 않아요.)`
+        ),
+        h(
+          'div',
+          { class: 'row' },
+          h('button', { class: 'solid-btn', onclick: async () => { await copyText(message); notify('학부모용 링크를 복사했어요. 알림 앱에 붙여넣으세요.'); } }, '🔗 학부모용 링크 복사'),
+          h('a', { class: 'outline-btn', href: url, target: '_blank', rel: 'noopener' }, '👀 학부모 화면 미리 보기')
+        ),
+        qr
+      );
+      if (url.length > QR_MAX) {
+        qr.append(h('p', { class: 'help' }, `통신문이 길어서 QR 코드는 만들 수 없어요 (링크 ${url.length.toLocaleString('ko-KR')}자). 링크로 보내 주세요.`));
+        return;
+      }
+      try {
+        const QRCode = (await import(QR_URL)).default;
+        const src = await QRCode.toDataURL(url, { errorCorrectionLevel: 'L', margin: 2, width: 900 });
+        qr.append(
+          h('img', { src, alt: `${lang.ko} 통신문 QR 코드`, width: 220, height: 220 }),
+          h('a', { class: 'help', href: src, download: `가정통신문-${lang.ko}-QR.png` }, 'QR 그림 저장 — 종이 통신문에 5cm 이상 크기로 붙여 주세요')
+        );
+      } catch (err) {
+        console.error(err);
+        qr.append(h('p', { class: 'help' }, 'QR 코드를 만들지 못했어요. 링크로 보내 주세요.'));
+      }
+    },
+    (err) => {
+      console.error(err);
+      box.replaceChildren(h('p', { class: 'help' }, '이 브라우저에서는 학부모용 링크를 만들 수 없어요. 크롬이나 엣지에서 해 주세요.'));
+    }
+  );
+  return box;
+}
+
 /** 한 언어의 결과 화면 (테스트할 때도 이 함수로 그려 봅니다) */
 export function resultView(lang, d, dollars) {
   const preview = h('div', { class: 'preview' }, sheet(lang, d, 'both'));
@@ -250,6 +301,7 @@ export function resultView(lang, d, dollars) {
       h('button', { class: 'solid-btn alt', onclick: async () => { await copyText(messageText(d)); notify('메시지용 글을 복사했어요. 알림 앱에 붙여넣으세요.'); } }, '📋 메시지용 복사'),
       dollars != null ? h('span', { class: 'cost' }, `이번 번역 비용 ${won(dollars)}`) : null
     ),
+    parentLinkBox(lang, d),
     d.teacher_notes
       ? h('div', { class: 'teacher-notes' }, h('strong', {}, '선생님께 (인쇄되지 않아요)'), h('p', {}, d.teacher_notes))
       : null,
