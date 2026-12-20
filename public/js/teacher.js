@@ -258,6 +258,100 @@ export function resultView(lang, d, dollars) {
   );
 }
 
+// ---------- 크롬 무료 번역: 브라우저에 들어 있는 번역 AI (Translator API) ----------
+// 번역이 이 컴퓨터 안에서 이뤄져 통신문이 밖으로 나가지 않습니다. 컴퓨터용 크롬 138+, 엣지 148+에서만 됩니다.
+const PDFJS_URL = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+const PDFJS_WORKER = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+const hasBuiltinTranslator = () => typeof self !== 'undefined' && 'Translator' in self;
+const chromeCode = (code) => ({ 'zh-Hans': 'zh', tl: 'fil' })[code] || code;
+
+const withTimeout = (promise, ms) => Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve('timeout'), ms))]);
+
+/** 언어마다 크롬 번역 가능 여부: 'available' | 'downloadable' | 'downloading' | 'unavailable'
+ *  번역 기능이 응답하지 않는 브라우저(일부 앱 속 브라우저)면 null을 돌려줍니다. */
+async function builtinAvailability(langs) {
+  const first = await withTimeout(self.Translator.availability({ sourceLanguage: 'ko', targetLanguage: 'en' }).catch(() => 'unavailable'), 5000);
+  if (first === 'timeout') return null;
+  const out = new Map();
+  for (const l of langs) {
+    const a = await withTimeout(self.Translator.availability({ sourceLanguage: 'ko', targetLanguage: chromeCode(l.code) }).catch(() => 'unavailable'), 5000);
+    out.set(l.code, a === 'timeout' ? 'unknown' : a); // 응답이 늦으면 '모름'으로 두고 번역할 때 다시 확인
+  }
+  return out;
+}
+
+const BULLET = /^([-•·※○●◦□■▶▷◆◇★☆*]|\d{1,2}[.)]|[①-⑳]|[가-하][.)]|\(\d{1,2}\))\s*/;
+const SENTENCE_END = /([.!?。:]|다|요|함|음|니다)\s*["'”’)]?$/;
+
+/** 줄들을 문단으로 묶습니다. lines: [{text, gap}] (gap: 앞 줄과의 간격이 넓으면 true) */
+function linesToBlocks(lines) {
+  const blocks = [];
+  for (const { text, gap } of lines) {
+    const t = text.replace(/[\u0000-\u001f\u00a0\u3000]/g, ' ').replace(/\s+/g, ' ').trim(); // 일부 PDF는 띄어쓰기가 보이지 않는 글자로 들어 있어요
+    if (!t) continue;
+    const prev = blocks[blocks.length - 1];
+    const startsNew = !prev || gap || BULLET.test(t) || SENTENCE_END.test(prev.ko) || prev.ko.length < 25;
+    if (startsNew) blocks.push({ kind: BULLET.test(t) ? 'list_item' : 'paragraph', ko: t });
+    else prev.ko += (/[가-힣]$/.test(prev.ko) && /^[가-힣]/.test(t) ? ' ' : ' ') + t;
+  }
+  return blocks;
+}
+
+function textToBlocks(text) {
+  return linesToBlocks(text.split(/\r?\n/).map((line, i, all) => ({ text: line, gap: i > 0 && !all[i - 1].trim() })));
+}
+
+async function pdfToBlocks(file) {
+  const pdfjs = await import(PDFJS_URL);
+  pdfjs.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const lines = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const page = await pdf.getPage(n);
+    const { items } = await page.getTextContent();
+    let cur = null;
+    let lastY = null;
+    let lastH = 12;
+    for (const it of items) {
+      if (!('str' in it)) continue;
+      const y = it.transform[5];
+      const hgt = Math.abs(it.transform[3]) || it.height || lastH;
+      if (!cur || Math.abs(y - cur.y) > hgt * 0.5) {
+        if (cur) lines.push(cur);
+        const gap = lastY != null && lastY - y > Math.max(hgt, lastH) * 1.7;
+        cur = { text: '', y, gap: gap || (lines.length > 0 && cur === null) };
+        lastY = y;
+        lastH = hgt;
+      }
+      cur.text += it.str;
+      if (it.hasEOL) cur.text += ' ';
+    }
+    if (cur) lines.push(cur);
+    lines.push({ text: '', gap: true }); // 쪽이 바뀌면 문단도 끊기
+  }
+  return linesToBlocks(lines.map((l, i) => ({ text: l.text, gap: l.gap || (i > 0 && !lines[i - 1].text.trim()) })));
+}
+
+/** 크롬 번역기 하나로 통신문 전체를 번역해 인쇄용 데이터로 만듭니다. */
+async function translateWithChrome(translator, blocks, onProgress) {
+  const out = [];
+  for (const [i, b] of blocks.entries()) {
+    onProgress(i + 1, blocks.length);
+    out.push({ ...b, translated: await translator.translate(b.ko) });
+  }
+  const title = out[0] || { ko: '가정통신문', translated: await translator.translate('가정통신문') };
+  return {
+    title_ko: title.ko,
+    title: title.translated,
+    important_label: '',
+    key_points: [],
+    blocks: out.slice(out[0] ? 1 : 0),
+    disclaimer: await translator.translate(DISCLAIMER_KO),
+    teacher_notes:
+      '크롬에 들어 있는 기계 번역이에요. 날짜·시간·금액·준비물이 맞게 옮겨졌는지 원문과 꼭 대조해 주세요. 표나 그림 속 글자는 빠질 수 있어요. 더 자연스러운 번역이 필요하면 claude.ai 방식이나 바로 번역(API 키)을 써 보세요.',
+  };
+}
+
 // ---------- 무료 방식: claude.ai 에 붙여넣을 안내 글 ----------
 const CLAUDE_AI_NEW = 'https://claude.ai/new';
 function freePrompt(chosen) {
@@ -278,7 +372,7 @@ function freePrompt(chosen) {
 // ---------- 교사 화면 ----------
 export async function teacherScreen() {
   const langs = await fetch('content/notice-languages.json').then((r) => r.json());
-  const state = { file: null, selected: new Set(), busy: false, mode: localStorage.getItem(KEY_STORE) ? 'api' : 'free' };
+  const state = { file: null, selected: new Set(), busy: false, mode: localStorage.getItem(KEY_STORE) ? 'api' : hasBuiltinTranslator() ? 'chrome' : 'free', chromeAvail: null };
 
   // 1. API 키
   const keyBox = h('div', {});
@@ -361,6 +455,20 @@ export async function teacherScreen() {
     })
   );
 
+  // 크롬 번역이 안 되는 언어 표시
+  async function markChromeChips() {
+    if (!hasBuiltinTranslator()) return;
+    if (state.chromeAvail === undefined || state.chromeAvail === null) {
+      state.chromeAvail = await builtinAvailability(langs);
+      if (!state.chromeAvail) state.chromeBroken = true;
+    }
+    if (state.chromeBroken) return refresh();
+    chips.querySelectorAll('.chip').forEach((c, i) => {
+      if (state.mode === 'chrome') c.dataset.chrome = state.chromeAvail.get(langs[i].code) === 'unavailable' ? 'no' : 'yes';
+    });
+    refresh();
+  }
+
   // 4. 번역하기
   const goBtn = h('button', { class: 'solid-btn big-go', disabled: true }, '번역하기');
   const freeBtn = h('button', { class: 'solid-btn big-go', disabled: true }, '📋 안내 글 복사하고 claude.ai 열기');
@@ -380,18 +488,19 @@ export async function teacherScreen() {
     notify('안내 글을 복사했어요. 새 탭의 claude.ai에서 PDF를 올리고 보내 주세요.');
   });
 
-  const modeApiOnly = []; // API 방식에서만 보이는 것들
-  const modeFreeOnly = [];
+  const modeOnly = []; // [방식 목록, 화면 조각] — 고른 방식에서만 보입니다
   const modeBtns = h('div', { class: 'mode-switch', role: 'tablist' });
   const setMode = (m) => {
     state.mode = m;
     modeBtns.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === m)));
-    modeApiOnly.forEach((n) => (n.hidden = m !== 'api'));
-    modeFreeOnly.forEach((n) => (n.hidden = m !== 'free'));
+    modeOnly.forEach(([modes, n]) => (n.hidden = !modes.includes(m)));
+    if (m === 'chrome') markChromeChips();
+    else chips.querySelectorAll('.chip').forEach((c) => c.removeAttribute('data-chrome'));
     refresh();
   };
   modeBtns.append(
-    h('button', { role: 'tab', 'data-mode': 'free', onclick: () => setMode('free') }, h('strong', {}, '무료'), h('small', {}, 'claude.ai에서 번역 · API 키 필요 없음')),
+    h('button', { role: 'tab', 'data-mode': 'chrome', onclick: () => setMode('chrome') }, h('strong', {}, '크롬 무료 번역'), h('small', {}, '이 화면에서 바로 · 키 필요 없음 · 기계 번역')),
+    h('button', { role: 'tab', 'data-mode': 'free', onclick: () => setMode('free') }, h('strong', {}, 'claude.ai 무료'), h('small', {}, '더 자연스러운 번역 · claude.ai로 이동')),
     h('button', { role: 'tab', 'data-mode': 'api', onclick: () => setMode('api') }, h('strong', {}, '바로 번역'), h('small', {}, 'API 키 사용 · 인쇄용 화면까지 자동'))
   );
   const status = h('p', { class: 'status', 'aria-live': 'polite' });
@@ -401,17 +510,22 @@ export async function teacherScreen() {
 
   function missing() {
     const need = [];
+    if (state.mode === 'chrome' && (!hasBuiltinTranslator() || state.chromeBroken)) return ['크롬(컴퓨터용) 브라우저 — 이 브라우저는 번역 기능이 응답하지 않아요'];
     if (state.mode === 'api' && !localStorage.getItem(KEY_STORE)) need.push('API 키');
-    if (state.mode === 'api' && !state.file && !pasted.value.trim()) need.push('통신문');
-    if (!privacy.checked) need.push('개인정보 확인');
+    if (state.mode !== 'free' && !state.file && !pasted.value.trim()) need.push('통신문');
+    if (state.mode !== 'chrome' && !privacy.checked) need.push('개인정보 확인');
     if (!state.selected.size) need.push('언어');
     return need;
   }
   function refresh() {
     const need = missing();
+    const ready = state.mode === 'free' ? '준비 완료! 아래 버튼을 눌러 주세요.' : '준비 완료! 번역하기를 눌러 주세요.';
+    if (state.mode === 'chrome' && !need.length && state.chromeAvail) {
+      const no = langs.filter((l) => state.selected.has(l.code) && state.chromeAvail.get(l.code) === 'unavailable');
+      if (no.length) need.push(`크롬이 지원하지 않는 언어 빼기(${no.map((l) => l.ko).join(', ')})`);
+    }
     goBtn.disabled = state.busy || need.length > 0;
     freeBtn.disabled = need.length > 0;
-    const ready = state.mode === 'api' ? '준비 완료! 번역하기를 눌러 주세요.' : '준비 완료! 아래 버튼을 눌러 주세요.';
     if (!state.busy) status.textContent = need.length ? `남은 준비: ${need.join(', ')}` : ready;
   }
 
@@ -433,6 +547,7 @@ export async function teacherScreen() {
 
   goBtn.addEventListener('click', async () => {
     if (missing().length) return;
+    if (state.mode === 'chrome') return runChrome();
     state.busy = true;
     refresh();
     tabs.replaceChildren();
@@ -468,8 +583,62 @@ export async function teacherScreen() {
     }
   });
 
-  const api = (n) => (modeApiOnly.push(n), n);
-  const free = (n) => (modeFreeOnly.push(n), n);
+  const only = (modes, n) => (modeOnly.push([modes, n]), n);
+  const api = (n) => only(['api'], n);
+  const free = (n) => only(['free'], n);
+  const chrome = (n) => only(['chrome'], n);
+  async function runChrome() {
+    state.busy = true;
+    refresh();
+    tabs.replaceChildren();
+    results.replaceChildren();
+    resultSection.hidden = true;
+    const chosen = langs.filter((l) => state.selected.has(l.code));
+    // 번역 모델 내려받기는 버튼을 누른 직후에만 시작할 수 있어서, 가장 먼저 번역기를 만듭니다.
+    const made = chosen.map((lang) =>
+      self.Translator.create({
+        sourceLanguage: 'ko',
+        targetLanguage: chromeCode(lang.code),
+        monitor(m) {
+          m.addEventListener('downloadprogress', (e) => {
+            status.textContent = `${lang.ko} 번역 모델 내려받는 중… ${Math.round(e.loaded * 100)}% (처음 한 번만)`;
+          });
+        },
+      }).then((t) => ({ t }), (err) => ({ err }))
+    );
+    try {
+      status.textContent = '통신문 글자를 읽는 중…';
+      const blocks = state.file ? await pdfToBlocks(state.file) : textToBlocks(pasted.value);
+      if (!blocks.length) throw new Error('통신문에서 글자를 찾지 못했어요. 스캔한 그림 PDF라면 글을 복사해 "글 붙여넣기"에 넣어 주세요.');
+      for (const [i, lang] of chosen.entries()) {
+        const { t, err } = await made[i];
+        if (err) {
+          console.error(err);
+          addResult(lang, h('p', { class: 'error-box' }, `😢 ${lang.ko} 번역 모델을 준비하지 못했어요. (${err.message}) claude.ai 무료 방식으로 해 보세요.`));
+          continue;
+        }
+        try {
+          const data = await translateWithChrome(t, blocks, (k, n) => {
+            status.textContent = `${lang.ko} 번역 중… ${k}/${n} 문단 (${i + 1}/${chosen.length} 언어)`;
+          });
+          addResult(lang, resultView(lang, data, null));
+        } catch (e) {
+          console.error(e);
+          addResult(lang, h('p', { class: 'error-box' }, `😢 ${lang.ko} 번역 중 문제가 생겼어요: ${e.message}`));
+        } finally {
+          t.destroy?.();
+        }
+      }
+      status.textContent = '끝났어요. 아래에서 인쇄하거나 복사하세요. 기계 번역이니 날짜·금액은 원문과 꼭 대조해 주세요.';
+    } catch (e) {
+      console.error(e);
+      status.textContent = `😢 ${e.message}`;
+    } finally {
+      state.busy = false;
+      refresh();
+    }
+  }
+
   drawKey();
   const page = h(
     'div',
@@ -489,7 +658,7 @@ export async function teacherScreen() {
         { class: 'teacher-hero' },
         h('span', { class: 'tag orange' }, '교사 전용'),
         h('h1', {}, '가정통신문을 학부모의 언어로'),
-        h('p', { class: 'hint' }, '언어를 고르면 학부모님께 보낼 번역을 만들어요. API 키가 없어도 claude.ai 무료 계정으로 할 수 있어요.')
+        h('p', { class: 'hint' }, '언어를 고르면 학부모님께 보낼 번역을 만들어요. API 키가 없어도 크롬 무료 번역이나 claude.ai 무료 계정으로 할 수 있어요.')
       ),
       h(
         'section',
@@ -497,27 +666,40 @@ export async function teacherScreen() {
         h('h2', {}, h('span', { class: 'num' }, '1'), '번역 방법'),
         modeBtns,
         api(h('div', { class: 'key-area' }, h('h3', {}, 'Claude API 키'), keyBox)),
+        chrome(
+          h(
+            'p',
+            { class: 'help' },
+            hasBuiltinTranslator()
+              ? '크롬에 들어 있는 번역 AI로 이 화면에서 바로 번역해요. 통신문은 이 컴퓨터 밖으로 나가지 않아요. 처음 쓰는 언어는 번역 모델을 한 번 내려받아요. 기계 번역이라 직역에 가깝고, "꼭 확인할 내용" 요약은 만들지 않아요.'
+              : '⚠️ 이 브라우저에서는 크롬 무료 번역을 쓸 수 없어요. 컴퓨터용 크롬(138 이상)이나 엣지(148 이상)에서 열어 주세요. 휴대폰과 사파리는 지원하지 않아요.'
+          )
+        ),
         free(h('p', { class: 'help' }, 'claude.ai 무료 계정으로 번역해요. 무료 계정은 하루 사용량에 제한이 있어요. 결과는 claude.ai 화면에 나오고, 인쇄용 화면은 만들어지지 않아요.'))
       ),
       h(
         'section',
         { class: 't-card' },
         h('h2', {}, h('span', { class: 'num' }, '2'), '가정통신문'),
-        api(drop),
-        api(h('details', { class: 'paste-box' }, h('summary', {}, 'PDF가 없으면 글 붙여넣기'), pasted)),
+        only(['api', 'chrome'], drop),
+        only(['api', 'chrome'], h('details', { class: 'paste-box' }, h('summary', {}, 'PDF가 없으면 글 붙여넣기'), pasted)),
+        chrome(h('p', { class: 'help' }, '🔒 크롬 무료 번역은 통신문을 이 컴퓨터 안에서만 번역해요. 그래도 인쇄해서 나눠 줄 때 학생 이름이 들어가지 않았는지 확인해 주세요.')),
         free(h('p', { class: 'help' }, '📄 통신문 PDF는 claude.ai 채팅창에 직접 올려요. 올리기 전에 학생 이름·전화번호를 지워 주세요.')),
-        h(
+        only(['api', 'free'], h(
           'label',
           { class: 'privacy', for: 'privacy' },
           privacy,
-          h('span', {}, h('strong', {}, '학생 이름·전화번호 같은 개인정보가 들어 있지 않아요.'), ' 있다면 지우고 올려 주세요. 통신문 내용은 번역을 위해 Anthropic(Claude)으로 보내지고, 이 앱에는 저장되지 않아요. 무료 방식에서는 선생님의 claude.ai 대화 기록에 남아요.')
-        )
+          h('span', {}, h('strong', {}, '학생 이름·전화번호 같은 개인정보가 들어 있지 않아요.'), ' 있다면 지우고 올려 주세요. 통신문 내용은 번역을 위해 Anthropic(Claude)으로 보내지고, 이 앱에는 저장되지 않아요. claude.ai 방식에서는 선생님의 claude.ai 대화 기록에 남아요.')
+        ))
       ),
       h('section', { class: 't-card' }, h('h2', {}, h('span', { class: 'num' }, '3'), '번역할 언어 (여러 개 고를 수 있어요)'), chips),
-      h('section', { class: 't-card go-card' }, api(goBtn), free(freeBtn), status, free(freeSteps)),
+      h('section', { class: 't-card go-card' }, only(['api', 'chrome'], goBtn), free(freeBtn), status, free(freeSteps)),
       resultSection
     )
   );
   setMode(state.mode);
   return page;
 }
+
+// 시험용으로 꺼내 둡니다 (화면에서는 쓰지 않음)
+export { pdfToBlocks as _pdfToBlocks, textToBlocks as _textToBlocks };

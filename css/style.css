@@ -872,3 +872,7 @@ img.scene-pic { width: min(80vw, 400px); height: auto; }
 .free-steps { margin: 6px 0 0; padding-inline-start: 22px; max-width: 560px; text-align: start; font-size: 15px; line-height: 1.7; }
 @media (max-width: 560px) { .mode-switch { grid-template-columns: 1fr; } }
 .teacher [hidden] { display: none !important; }
+.mode-switch { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .mode-switch { grid-template-columns: 1fr; } }
+.chip[data-chrome='no'] { opacity: .45; }
+.chip[data-chrome='no'] small::after { content: ' · 크롬 미지원'; }
